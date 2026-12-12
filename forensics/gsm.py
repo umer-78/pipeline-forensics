@@ -26,7 +26,7 @@ BUCKET = "https://storage.googleapis.com/crfm-helm-public/lite/benchmark_output/
 LISTING = "https://storage.googleapis.com/storage/v1/b/crfm-helm-public/o"
 VERSIONS = Path(__file__).with_name("versions.yaml")
 NUMBER = re.compile(r"-?[\d,]*\.?\d+")
-MARKER = re.compile(r"\banswer\b\W{0,4}(?:is\b)?|\btherefore\b|\bthus\b", re.I)    # where an answer states its result
+MARKER = re.compile(r"\banswer\b\W{0,4}(?:is\b)?|\btherefore\b|\bthus\b", re.IGNORECASE)    # where an answer states its result
 
 
 def versions():

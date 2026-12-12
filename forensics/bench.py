@@ -82,8 +82,8 @@ def bench():
     lines += ["", f"## The {reg['base']} → {reg['candidate']} regression", "",
               f"{reg['broke']} questions broke (right before, wrong after). Blamed on:", ""]
     lines += [f"- {k}: {v} ({pct(v, reg['broke'])})" for k, v in sorted(reg["blame"].items(), key=lambda kv: -kv[1])]
-    lines += ["", f"Stop sequence: {reg['base']} {reg['stop']['base'] or 'none'}, {reg['candidate']} {reg['stop']['candidate']!r}. "
-              "Broken answers, in full:", ""]
+    lines += ["", (f"Stop sequence: {reg['base']} {reg['stop']['base'] or 'none'}, {reg['candidate']} {reg['stop']['candidate']!r}. "
+              "Broken answers, in full:"), ""]
     lines += [f"- {json.dumps(e['answer'])}" for e in reg["examples"]]
     lines += ["", "## Injection test: one step broken on purpose (200 correct GPT-4o traces)", "",
               "| Fault injected | Traces | Failed | Blamed on the right step and problem |", "|---|---|---|---|"]
